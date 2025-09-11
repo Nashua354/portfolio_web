@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --brand-purple: 255 60% 55%;
+        --brand-purple-light: 255 70% 70%;
+        --brand-purple-dark: 255 50% 40%;
+        --brand-black: 0 0% 4%;
+        --brand-lightblue: 204 94% 68%;
+        --brand-white: 0 0% 100%;
+
+        --background: 0 0% 100%;
+        --foreground: 0 0% 4%;
+        --muted: 255 60% 95%;
+        --muted-foreground: 255 20% 30%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 4%;
+        --card: 255 60% 98%;
+        --card-foreground: 0 0% 4%;
+        --border: 255 60% 85%;
+        --input: 255 60% 90%;
+        --ring: var(--brand-purple);
+
+        --primary: var(--brand-purple);
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 255 60% 92%;
+        --secondary-foreground: 255 20% 20%;
+
+        --accent: 255 60% 88%;
+        --accent-foreground: 255 20% 20%;
+
+        --radius: 1rem;
+    }
+
+    .dark {
+        --background: 0 0% 2%;
+        --foreground: 0 0% 98%;
+        --muted: 255 60% 8%;
+        --muted-foreground: 255 20% 70%;
+        --popover: 0 0% 2%;
+        --popover-foreground: 0 0% 98%;
+        --card: 255 60% 6%;
+        --card-foreground: 0 0% 98%;
+        --border: 255 60% 15%;
+        --input: 255 60% 12%;
+        --ring: var(--brand-purple);
+
+        --primary: var(--brand-purple);
+        --primary-foreground: 0 0% 98%;
+
+        --secondary: 255 60% 10%;
+        --secondary-foreground: 0 0% 98%;
+
+        --accent: 255 60% 8%;
+        --accent-foreground: 0 0% 98%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .brand-gradient {
+        background-image: linear-gradient(135deg, hsl(var(--brand-black)) 0%, hsl(var(--brand-purple)) 45%, hsl(var(--brand-lightblue)) 100%);
+    }
+
+    .purple-gradient {
+        background-image: linear-gradient(135deg, hsl(var(--brand-purple-dark)) 0%, hsl(var(--brand-purple)) 50%, hsl(var(--brand-purple-light)) 100%);
+    }
+
+    .dark-gradient {
+        background-image: linear-gradient(135deg, hsl(var(--brand-black)) 0%, hsl(255 60% 8%) 50%, hsl(var(--brand-purple-dark)) 100%);
+    }
+
+    .light-gradient {
+        background-image: linear-gradient(135deg, hsl(255 60% 98%) 0%, hsl(255 60% 95%) 50%, hsl(255 60% 92%) 100%);
+    }
+
+    .hero-gradient-light {
+        background-image: linear-gradient(135deg, hsl(255 60% 98%) 0%, hsl(255 60% 95%) 25%, hsl(255 70% 90%) 50%, hsl(204 94% 95%) 75%, hsl(255 60% 98%) 100%);
+    }
+
+    .hero-gradient-dark {
+        background-image: linear-gradient(135deg, hsl(0 0% 2%) 0%, hsl(255 60% 6%) 25%, hsl(255 60% 8%) 50%, hsl(255 50% 10%) 75%, hsl(0 0% 2%) 100%);
+    }
+
+    .section-gradient-light {
+        background-image: linear-gradient(90deg, hsl(255 60% 95%) 0%, hsl(255 60% 98%) 50%, transparent 100%);
+    }
+
+    .section-gradient-dark {
+        background-image: linear-gradient(90deg, hsl(255 60% 8%) 0%, hsl(255 60% 6%) 50%, transparent 100%);
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
